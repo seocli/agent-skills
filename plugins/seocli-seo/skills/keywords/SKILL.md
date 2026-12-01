@@ -147,8 +147,8 @@ list). Show the round as one line per call and a total before any paid call.
 3. Ask which to compare (AskUserQuestion, multi-select; the best non-generalist ones first, generalists
    flagged and not recommended; "Other" to name one). Never propose the client itself or a subdomain.
 4. Confirm the final estimate, then `seocli:compare_competitor` per chosen competitor, always `limit` 200 and
-   `max_credits` 60: the limit is part of the request identity, so a different one is a new 60-credit
-   comparison, and a lower one loses the pure gaps.
+   `max_credits` 60: a lower limit loses the pure gaps (another limit reuses the same read within 24 h,
+   at 0 credits).
 5. Drop off-topic first (rule 3) and count them. Classify only the keywords returned by the calls.
 6. Client position: Search Console beats the database in all three lists. A keyword among the client's queries
    takes that position (rounded half up, as the bands), with the source written; a `missing` keyword found there
