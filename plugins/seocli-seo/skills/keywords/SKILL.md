@@ -97,7 +97,8 @@ list). Show the round as one line per call and a total before any paid call.
 1. **Intake.** Resolve the client (`seocli:manage_clients` `list`; none named and several exist: ask;
    a domain without a client: ask create or pre-sales). If a domain is known, load `site-profile` and
    reuse `site-profile.md` under 30 days old. Fix country (default IT) and language (default it); a seed
-   in another language or market keeps the one asked. Pick the flow from the request, or ask with the
+   in another language or market keeps the one asked. Difficulty and competitors accept only the
+   languages the keyword database has for the country (Italy: it only; `invalid_input` lists them). Pick the flow from the request, or ask with the
    effort ladder of `seo` step 7. Done when client, country, language and flow are fixed.
 2. **Run the flow** below.
 3. **Present.** Answer first, then the table, then counters and the credit summary. Done when no number lacks
