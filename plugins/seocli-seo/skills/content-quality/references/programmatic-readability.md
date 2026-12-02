@@ -5,7 +5,7 @@ volatile: false
 
 Google's rule (SPAM, accessed 2026-10-02 at https://developers.google.com/search/docs/essentials/spam-policies):
 many pages made mainly to rank, without added value, are scaled content abuse, whatever tool made them.
-Numbers below are `[H]`. Crawl text via `seocli:crawl_site` (E6.1) when it exists.
+Numbers below are `[H]`. Crawl pages with `seocli:crawl_site`; reading their text needs the audit tools (E6.3).
 
 ## When a set is acceptable
 
