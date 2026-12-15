@@ -194,6 +194,7 @@ A persona returning QUESTIONS: convert them to AskUserQuestion.
 - Answer first; tables as above; findings and recommendations in the `methodology` contract (four fields).
 - Extra clicks are modelled, never measured; rows on the fixed table say "estimated".
 - A `check_serp` result with `ranked` false says "not in the first N results read", N from that read (`pages_read` x 10), never "outside the top 100": the provider can return fewer than 10 pages.
+- When `shops_section.site_listed` is true the site is in Google's Shops section («Negozi» in Italian) with `site_url`, even with `ranked` false: say it is visible there, not organically. `absolute_position` counts every element of the page, so never compare it with organic positions.
 - The SERP is national (the country, no city): when Search Console puts the client on page one for that keyword, Search Console's position wins; show both and say why they differ.
 - Credits: estimate, real charge per call, reuse. NOT ASSESSED: what no tool measured (trend, authority).
 - Reply in the user's language.
