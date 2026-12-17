@@ -81,15 +81,15 @@ list). Show the round as one line per call and a total before any paid call.
 | Shortlist | `research_keywords` (free, at most 2 new searches a minute), Search Console read (free); difficulty optional | 0, or 40 with difficulty |
 | Near page one | Search Console read and `research_keywords` (both free) | 0 |
 | Gaps | `find_competitors` once, `compare_competitor` per chosen competitor | 40 + 60 x competitors |
-| Groups | Search Console reads (free), `check_serp` on 2 keywords per pillar candidate | 18 x 3-5 pillars = 54-90 (today: 9 per SERP keyword) |
+| Groups | Search Console reads (free), `check_serp` on 2 keywords per pillar candidate | 60 x 3-5 pillars = 180-300 (charged today: 18 per pillar) |
 
-- Full round example: 40 (difficulty) + 40 (competitors) + 2 x 60 (comparisons) + 5 x 18 (SERPs) = 290, under the default `confirm_above_credits` (500): no question, it is asked only above it.
+- Full round example: 40 (difficulty) + 40 (competitors) + 2 x 60 (comparisons) + 5 x 60 (SERPs) = 500, equal to the default `confirm_above_credits` (500): no question, it is asked only above it.
 - Ask for an explicit yes with AskUserQuestion only above `confirm_above_credits` or when a server estimate
   differs from the plan ("Run, estimate N credits (Recommended)" / "Reduce scope" / "Cancel"). Pass
   `max_credits` equal to the estimate on every paid call; never retry on your own (`seocli-tools` rules 4-5).
 - Balance below the estimate: show both, offer a smaller round (fewer comparisons or SERPs), call nothing.
   Declined: no paid call.
-- Estimate every `check_serp` keyword at the server's estimate (9 today: Google shows 3 pages at 3 credits; up to 30 if it shows 10 pages again); a reuse from the shared cache is known after the call, never promised before.
+- Estimate every `check_serp` keyword at the full 30 (10 pages at 3 credits); the charge follows the pages read (9 today: Google shows 3 pages), and a reuse from the shared cache is known after the call, never promised before.
 - After the calls: the real charge per call (`cost.charged`; a SERP is 3 per page read, `pages_read`) and what was reused (`read_at`, `origin`: competitors and comparisons within 24 hours, SERPs with `origin` `cache`).
 
 ## Steps
@@ -173,7 +173,7 @@ list). Show the round as one line per call and a total before any paid call.
    `impressions`, 90 days as rule 4) and keep those above 100 impressions.
 2. Group by theme; `content-strategist` proposes groups and slugs. A pillar needs impressions: none without.
 3. Client page per group: a `query_page` read of the same period; no page ranks yet: propose a slug.
-4. Two keywords per pillar candidate (3-5 pillars): the pillar and the other keyword of its group with the most impressions. Estimate `seocli:check_serp` on them (18 credits per pillar) and show it before calling (Cost).
+4. Two keywords per pillar candidate (3-5 pillars): the pillar and the other keyword of its group with the most impressions. Estimate `seocli:check_serp` on them (60 credits per pillar) and show it before calling (Cost).
 5. Confirm with the SERP: the top 10 addresses are the client's `url` plus `competitors[].url`; the two keywords of a pillar share the group by the overlap thresholds of `keyword-intent-serp.md`, never by similar words. Below the thresholds the second keyword leaves the group, say so; the other keywords of a confirmed group are listed as "proposed, not checked".
 6. A SERP with `features` containing `shopping` or `local_pack` is dominated: drop the pillar or make it a product or
    local page, and say which.
