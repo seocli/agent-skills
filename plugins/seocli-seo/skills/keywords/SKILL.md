@@ -81,7 +81,7 @@ list). Show the round as one line per call and a total before any paid call.
 | Shortlist | `research_keywords` (free, at most 2 new searches a minute), Search Console read (free); difficulty optional | 0, or 40 with difficulty |
 | Near page one | Search Console read and `research_keywords` (both free) | 0 |
 | Gaps | `find_competitors` once, `compare_competitor` per chosen competitor | 40 + 60 x competitors |
-| Groups | Search Console reads (free), `check_serp` on 2 keywords per pillar candidate | 60 x 3-5 pillars = 180-300 |
+| Groups | Search Console reads (free), `check_serp` on 2 keywords per pillar candidate | 60 x 3-5 pillars = 180-300 (charged today: 18 per pillar) |
 
 - Full round example: 40 (difficulty) + 40 (competitors) + 2 x 60 (comparisons) + 5 x 60 (SERPs) = 500, equal to the default `confirm_above_credits` (500): no question, it is asked only above it.
 - Ask for an explicit yes with AskUserQuestion only above `confirm_above_credits` or when a server estimate
@@ -89,7 +89,7 @@ list). Show the round as one line per call and a total before any paid call.
   `max_credits` equal to the estimate on every paid call; never retry on your own (`seocli-tools` rules 4-5).
 - Balance below the estimate: show both, offer a smaller round (fewer comparisons or SERPs), call nothing.
   Declined: no paid call.
-- Estimate every `check_serp` keyword at the full 30: the shared cache reuses a SERP only when that read covered 10 pages or found the client's site, so a reuse is known after the call, never promised before.
+- Estimate every `check_serp` keyword at the full 30 (10 pages at 3 credits); the charge follows the pages read (9 today: Google shows 3 pages), and a reuse from the shared cache is known after the call, never promised before.
 - After the calls: the real charge per call (`cost.charged`; a SERP is 3 per page read, `pages_read`) and what was reused (`read_at`, `origin`: competitors and comparisons within 24 hours, SERPs with `origin` `cache`).
 
 ## Steps
@@ -193,7 +193,7 @@ A persona returning QUESTIONS: convert them to AskUserQuestion.
 
 - Answer first; tables as above; findings and recommendations in the `methodology` contract (four fields).
 - Extra clicks are modelled, never measured; rows on the fixed table say "estimated".
-- A `check_serp` result with `ranked` false says "not in the first N results read", N from that read (`pages_read` x 10), never "outside the top 100": the provider can return fewer than 10 pages.
+- A `check_serp` result with `ranked` false says "not in the first N results read", N from that read (`pages_read` x 10), never a fixed "outside the top 100" or "top 30": the number of pages read changes.
 - When `shops_section.site_listed` is true the site is in Google's Shops section («Negozi» in Italian) with `site_url`, even with `ranked` false: say it is visible there, not organically. `absolute_position` counts every element of the page, so never compare it with organic positions.
 - The SERP is national (the country, no city): when Search Console puts the client on page one for that keyword, Search Console's position wins; show both and say why they differ.
 - Credits: estimate, real charge per call, reuse. NOT ASSESSED: what no tool measured (trend, authority).
