@@ -55,7 +55,7 @@ Tags as in `crawling-indexing.md`.
 - `[G:page-exp]` Core ranking systems reward good page experience, but good report scores do not
   guarantee top rankings and relevance still wins.
 - `[H]` Field first: CrUX or the site's own measurement decides; lab runs only explain. Pass or fail per
-  template and per URL group, not per homepage. Request `seocli:check_performance` (E6.5).
+  template and per URL group, not per homepage. Request `seocli:check_performance`.
 - `[G:lcp]` Subparts TTFB ~40%, load delay <10%, load duration ~40%, render delay <10%. Steps: make the
   resource discoverable in initial HTML and use `fetchpriority="high"`; remove render-blocking CSS and
   sync scripts; compress, modern formats, CDN, cache control; cut redirects and use edge caching. Target
