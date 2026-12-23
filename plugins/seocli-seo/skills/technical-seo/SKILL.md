@@ -84,7 +84,7 @@ Profile and location pages. Tags: `[G]` Google primary source (id = `references/
 - After a canonical fix wait about two weeks before calling it failed `[H]`.
 - At most two facets indexable at once, only combinations with search demand `[H]`.
 - Data requests (lead executes): `seocli:crawl_site`, `seocli:get_audit_issues` (E6.3),
-  `seocli:check_page_html` (E6.7), `seocli:check_performance` (E6.5), `seocli:recheck_urls` (E6.6),
+  `seocli:check_page_html` (E6.7), `seocli:check_performance`, `seocli:recheck_urls` (E6.6),
   `seocli:inspect_indexing` (available, free, Google quota 2,000 URLs a day per site). Map each audit issue to category, severity, fix and the check that
   proves it; never promise a ranking effect, name the leading indicator instead.
 
