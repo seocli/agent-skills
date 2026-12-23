@@ -24,11 +24,11 @@
     "check_keyword_difficulty",
     "find_competitors",
     "compare_competitor",
-    "check_performance"
+    "check_performance",
+    "crawl_site",
+    "get_audit_issues"
   ],
   "planned": {
-    "crawl_site": "E6.1",
-    "get_audit_issues": "E6.3",
     "recheck_urls": "E6.6",
     "check_page_html": "E6.7",
     "create_baseline": "E7.7",

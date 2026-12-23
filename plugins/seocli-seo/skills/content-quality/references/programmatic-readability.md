@@ -5,7 +5,8 @@ volatile: false
 
 Google's rule (SPAM, accessed 2026-10-02 at https://developers.google.com/search/docs/essentials/spam-policies):
 many pages made mainly to rank, without added value, are scaled content abuse, whatever tool made them.
-Numbers below are `[H]`. Crawl pages with `seocli:crawl_site`; reading their text needs the audit tools (E6.3).
+Numbers below are `[H]`. Crawl pages with `seocli:crawl_site`; `seocli:get_audit_issues`
+(free) then lists the thin ones (`thin_content`, under 100 words) but never returns page text.
 
 ## When a set is acceptable
 
