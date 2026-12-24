@@ -1,6 +1,6 @@
 ---
 name: seo
-description: Entry point for SEO, GEO and paid-media work with seocli. Checks which seocli tools are available, shows credits and clients, routes to the right flow or specialist and shows credit estimates before paid calls. Use when the right command is unclear, or to check the connection, balance, price list, clients or a running operation; SERP, AI-answer, Shopping and Google data checks run here; use page for one page in this repository, keywords for keyword work, ads-audit for campaigns, kb for sector knowledge; decisions go to /seocli-seo:strategy. Site audit and branded reports are not available yet.
+description: Entry point for SEO, GEO and paid-media work with seocli. Checks which seocli tools are available, shows credits and clients, routes to the right flow or specialist and shows credit estimates before paid calls. Use when the right command is unclear, or to check the connection, balance, price list, clients or a running operation; SERP, AI-answer, Shopping and Google data checks run here; use page for one page in this repository, keywords for keyword work, ads-audit for campaigns, kb for sector knowledge; decisions go to /seocli-seo:strategy. The page-level problems of a site come from a crawl; the full audit command and branded reports are not available yet.
 argument-hint: "[client or domain] [goal]"
 allowed-tools: AskUserQuestion, WebFetch
 ---
@@ -47,8 +47,8 @@ is added automatically). Only you ask; personas return QUESTIONS and you convert
 ## Cost
 
 - Free now: the site profile (web fetch of the client's public pages, 0 credits), the domain KB (Claude tokens only, `/seocli-seo:kb`), `seocli:get_status`, `seocli:manage_clients`, `seocli:get_credit_balance`,
-  `seocli:list_credit_movements`, `seocli:get_price_list`, `seocli:get_operation`, `seocli:check_performance` (no estimate to show; an hourly limit of analyses). None of them spends credits.
-- Paid tools (today `seocli:check_serp`, `seocli:check_geo`, `seocli:check_shopping`, `seocli:check_shopping_offers`): follow `seocli-tools` rule 4-9 without exceptions:
+  `seocli:list_credit_movements`, `seocli:get_price_list`, `seocli:get_operation`, `seocli:check_performance` (no estimate to show; an hourly limit of analyses), `seocli:get_audit_issues` (the crawl it reads is paid). None of them spends credits.
+- Paid tools (today `seocli:check_serp`, `seocli:check_geo`, `seocli:check_shopping`, `seocli:check_shopping_offers`, `seocli:crawl_site`): follow `seocli-tools` rule 4-9 without exceptions:
   1. read the price list once per session;
   2. show the plan total as "Estimate: N credits (price list vN)" every time;
   3. ask for the explicit yes with AskUserQuestion ("Run, estimate N credits (Recommended)" / "Reduce
@@ -83,16 +83,16 @@ is added automatically). Only you ask; personas return QUESTIONS and you convert
 | The user wants | Today | Later |
 |---|---|---|
 | connection, account, balance, prices, clients, operation status | do it here | - |
-| a site-wide audit | not available yet (`/seocli-seo:audit`, needs the crawl tools) | after the audit milestone |
+| the problems of a site's pages | `seocli:get_audit_issues` (free) on the latest crawl; without one, or to see the effect of fixes, `seocli:crawl_site` first (paid, 1 credit per page: estimate and yes first). Group by severity, give the URLs and `resolved_when`, propose the fix order of `technical-seo` | issues across pages (E6.4), full audit with specialists (`/seocli-seo:audit`) |
 | one page in this repository | local review of files you point at (`/seocli-seo:page`), no credits | server HTML check (`seocli:check_page_html` (E6.7)) |
-| speed and Core Web Vitals of 1-20 pages | `seocli:check_performance` (free; phone by default, `both` for phone and desktop; field data of real users plus one lab run; 4-20 pages run in background) | pages grouped by template from the crawl (E6.3) |
+| speed and Core Web Vitals of 1-20 pages | `seocli:check_performance` (free; phone by default, `both` for phone and desktop; field data of real users plus one lab run; 4-20 pages run in background) | pages grouped by template from the crawl |
 | keyword ideas, volumes, trend | `seocli:research_keywords` (free; from keywords, a URL or a domain; with a client it adds position and impressions from Search Console); difficulty of 1-200 keywords with `seocli:check_keyword_difficulty` (40 credits per request, estimate first); shortlist, queries close to page one, competitor gaps and topic groups: `/seocli-seo:keywords` | briefs: `content-quality` |
 | SERP positions for 1-10 keywords | `seocli:check_serp` (paid, estimate first: rules below) | cache and history reads in later releases |
 | how positions and AI citations changed for a client | `seocli:get_visibility_history` (free), drawn as charts | scheduled checks: `seocli:manage_monitors` |
 | delete my account and data (GDPR) | no tool: the user requests it in the seocli dashboard, page Account, section «Zona pericolosa» (writes CANCELLA, then confirms from the email within 72 hours) | — |
 | presence in Google's AI Overview and in ChatGPT, Gemini, Perplexity, Claude | `seocli:check_geo` with `engines` and a `question` you propose (paid per sample and engine, background, estimate first) | history and charts later |
 | Search Console or GA4 | connection status with `seocli:manage_google` `status` (free; if not connected, the dashboard page to connect); then the client's queries and pages with `seocli:get_search_console_data`, cannibalisation with `seocli:find_cannibalization`, indexing of given URLs with `seocli:inspect_indexing` (all free; need a site associated with the client); GA4 organic sessions, conversions and revenue by landing page or by day with `seocli:get_analytics_data` (free; needs a GA4 property associated with the client) | after the Google data milestone |
-| what changed lately for one or all clients | `seocli:get_summary` (free): problems by severity, improvements, account problems; then `seocli:get_visibility_history` for the charts | Search Console, GA4 and crawl signals later |
+| what changed lately for one or all clients | `seocli:get_summary` (free): problems by severity, improvements, account problems; then `seocli:get_visibility_history` for the charts | Google data signals need a `google_data` monitor; new page issues need two crawls of the client |
 | paid campaigns audit | checklist and questions only (`/seocli-seo:ads-audit`), no account data | a later server epic |
 | sector knowledge (glossary, regulations, calendar, audience questions) | `/seocli-seo:kb build|update|show|list`, 0 credits | richer topic maps for briefs |
 | a decision or trade-off | `/seocli-seo:strategy`, started by the user; works on facts you give and free data, 0 credits | richer packs as tools arrive |

@@ -49,9 +49,10 @@ A sample, not a default: each line is the client's business decision. Show the c
 5. Do not block by IP alone: the bot then cannot read robots.txt (S7).
 6. Bots from other vendors (Applebot-Extended, CCBot, Bytespider, Meta's agents) exist; their policy is out of scope until verified. `[U]`
 
-Planned tools: `seocli:get_audit_issues` (E6.3) and `seocli:check_page_html`
-(E6.7) may carry robots and rendering findings; none replaces a live fetch per bot. Never call a
-planned tool until the session's tool list shows it.
+`seocli:get_audit_issues` (free, after a `seocli:crawl_site`) lists the pages whose main text appears only
+after JavaScript (`content_requires_javascript`): AI crawlers that do not render miss it. The planned
+`seocli:check_page_html` (E6.7) may add findings on one page. None replaces a live fetch per bot. Never
+call a planned tool until the session's tool list shows it.
 
 ## Sources
 
