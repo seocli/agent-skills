@@ -50,7 +50,12 @@ A sample, not a default: each line is the client's business decision. Show the c
 6. Bots from other vendors (Applebot-Extended, CCBot, Bytespider, Meta's agents) exist; their policy is out of scope until verified. `[U]`
 
 `seocli:get_audit_issues` (free, after a `seocli:crawl_site`) lists the pages whose main text appears only
-after JavaScript (`content_requires_javascript`): AI crawlers that do not render miss it. The planned
+after JavaScript (`content_requires_javascript`): AI crawlers that do not render miss it. It also names, in
+`bots`, the crawlers whose robots.txt group forbids the home page: `google_blocked` (Googlebot),
+`ai_search_blocked` (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot,
+meta-webindexer) and `ai_training_blocked` (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended,
+meta-externalagent; informational, the client's choice). It reads robots.txt only: check 2 is still needed for
+firewall blocks. The planned
 `seocli:check_page_html` (E6.7) may add findings on one page. None replaces a live fetch per bot. Never
 call a planned tool until the session's tool list shows it.
 
