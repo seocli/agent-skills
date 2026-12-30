@@ -27,7 +27,7 @@ Recorded when the build departs from `docs/DESIGN.md`. Newest last.
 8. **`strategy` reference files.** Four files (`casting`, `schemas`, `weaving`, `verdict`) instead of the
    design's `protocol`; the protocol itself is the Steps section of `SKILL.md`, the round schemas and
    the dispatch brief are in `schemas.md`.
-9. **`page` Lighthouse invocation.** Design 5.6 runs `npx lighthouse`; the build uses only a Lighthouse
+9. **`page` Lighthouse invocation** (superseded by 15). Design 5.6 runs `npx lighthouse`; the build uses only a Lighthouse
    the user already installed (`command -v lighthouse` or `npx --no-install`), so `npx` never downloads
    anything, and only against localhost.
 10. **Moderator and skeptic write nothing.** They return text and the lead writes `woven.md` and
@@ -53,3 +53,8 @@ Recorded when the build departs from `docs/DESIGN.md`. Newest last.
     `hooks`, `mcpServers` and `permissionMode`, and that background sub-agents surface permission prompts in
     the main session: expect prompts for writes outside the project, and the path cannot be enforced by the
     plugin. New knowledge skill `domain-kb` and command `kb`; the persona count is now 12.
+15. **Lighthouse download with consent** (story 6.8, product-owner decision of 2026-12-30; replaces 9). If
+    Lighthouse is not installed, the plugin may run `npx --yes lighthouse@13.9.1` after an explicit yes that
+    states version, npm cache, no global install, no project change. An installed Lighthouse, global or of the project, still wins. Only
+    `localhost`, `127.0.0.1` and `[::1]`, never a remote measuring service, error reporting off. The rules
+    live only in `skills/page-speed/references/local-measurement.md`.

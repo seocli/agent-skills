@@ -7,7 +7,7 @@ The plugin holds instructions only (skills and sub-agent personas). Every number
 or an account comes from a seocli tool; the plugin never calls third-party SEO or ads APIs and ships no
 scripts.
 
-Status: version 0.4.0 has five commands, twelve knowledge skills and twelve specialist personas. A
+Status: version 0.4.0 has eight commands, twelve knowledge skills and twelve specialist personas. A
 site-wide audit, keyword research and branded reports are not available yet: the plugin says plainly
 "not available on the seocli server yet" and never fills the gap with web searches, memory or invented
 numbers.
@@ -34,7 +34,9 @@ plugin uses a local server on port 8080. The production address will become the 
 | Command | Role |
 |---|---|
 | `/seocli-seo:seo [client or domain] [goal]` | The lead: session check, credits, price list, clients, operation status and routing. Runs the SERP, AI-answer (GEO), Google Shopping, Search Console and GA4 checks, history, summary and monitors, with an estimate before every paid call |
-| `/seocli-seo:page <file or localhost-url>` | Developer review of one page in your repository (meta tags, headings, canonical, robots, JSON-LD, links, rendering); patches applied only after approval; no credits |
+| `/seocli-seo:page <file or localhost-url>` | Developer review of one page in your repository (meta tags, headings, canonical, robots, JSON-LD, links, rendering); patches applied only after approval; optional server check of the built HTML, 1 credit |
+| `/seocli-seo:meta-tags <file or localhost-url>` | Title, description, canonical, Open Graph and JSON-LD of one page, written into the source after approval; optional server check, 1 credit each |
+| `/seocli-seo:page-speed <localhost-url>` | Speed of a page running on your computer: three local Lighthouse runs, one approved change at a time, measured again; no credits |
 | `/seocli-seo:strategy "<decision>"` | Strategy round-table: specialists argue one decision from the same evidence pack and a moderator drafts a falsifiable decision record for you to accept; started only by you; no credits |
 | `/seocli-seo:ads-audit <google or merchant or meta>` | Paid-campaign audit as a checklist with targeted questions; judges only the answers you give (no account data yet) |
 | `/seocli-seo:keywords <seed, url, domain or client>` | Keyword shortlist with one extra-clicks score, queries close to page one, competitor gaps, topic groups; difficulty, competitor and SERP calls cost credits (estimate first) |
@@ -45,7 +47,7 @@ Knowledge skills, loaded by the lead and the personas (not commands): `methodolo
 `geo-visibility`, `google-ads`, `meta-ads`, `marketing-strategy`.
 
 Not available yet: a site-wide audit (`/seocli-seo:audit`, needs the crawl tools), a dedicated AI-visibility flow (`/seocli-seo:geo`; today the lead runs the
-AI-answer checks), branded reports (`/seocli-seo:report`) and the server-side HTML check of a page.
+AI-answer checks) and branded reports (`/seocli-seo:report`).
 
 ## Specialists
 
