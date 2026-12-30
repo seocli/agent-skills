@@ -62,8 +62,8 @@ server, no personas). Inputs, all read in full:
 - **N1.** No Python, no `scripts/` doing fetch/parse/score, no managed runtime, no `/setup`, no
   `/doctor` (all of claude-seo's runtime layer).
 - **N2.** No direct calls to Google, Meta, PageSpeed, data vendors or AI engines from the plugin. The
-  only local executable the plugin ever runs is the Lighthouse CLI against the developer's own site
-  (story 6.8), started by the main thread.
+  only measuring tool the plugin runs on the developer's machine is the Lighthouse CLI against the
+  developer's own local site (story 6.8; DESIGN-deviations 15), started by the main thread.
 - **N3.** No vendor names of seocli's suppliers in plugin text or outputs (constitution V, NFR-1).
   Google services the user connects, AI engines and crawler names are subject matter, not leaks.
 - **N4.** No content generation on the server (constitution VII); drafting happens in Claude with
@@ -354,6 +354,8 @@ Numbers always carry tool, date or period, and provenance (`live`, `cache <date>
 | `/seocli-seo:seo [client\|domain] [goal]` | Hub: intake, routing, effort ladder, credits status, clients, summaries, single-persona consults | via routed flows | `seocli:get_status`, `seocli:manage_clients`, `seocli:get_credit_balance`, `seocli:get_price_list`, `seocli:get_operation` (now); `seocli:get_summary` (E4.3), `seocli:manage_monitors` (E4.1) | any, per ladder | now |
 | `/seocli-seo:audit <client\|domain> [pages]` | Site-wide technical + content audit | yes | `seocli:crawl_site` (E6.1), `seocli:get_audit_issues` (E6.3, E6.4), `seocli:check_performance` (E6.5), `seocli:recheck_urls` (E6.6) | seo-developer, content-strategist, geo-developer, skeptic | E6 |
 | `/seocli-seo:page <file\|localhost-url> [intended-url]` | Developer: one page in the user's repo, meta tags, JSON-LD, performance | when E6.7 exists | `seocli:check_page_html` (E6.7); local Lighthouse CLI (no server) | seo-developer, geo-developer | now (local mode), E6.7 (full) |
+| `/seocli-seo:meta-tags <file\|localhost-url>` | Head tags and JSON-LD of one page, source edits after approval | optional | `seocli:check_page_html` (E6.7) | none | now |
+| `/seocli-seo:page-speed <localhost-url>` | Speed of a local page, measured before and after | no (0 credits) | none; local Lighthouse CLI | none | now |
 | `/seocli-seo:keywords <seed\|url\|domain\|client> [shortlist\|near\|gaps\|groups]` | Shortlist with one score, queries close to page one, competitor gaps, topic groups | yes (difficulty, competitors, SERPs) | `seocli:research_keywords`, `seocli:check_keyword_difficulty`, `seocli:get_search_console_data`, `seocli:find_competitors`, `seocli:compare_competitor`, `seocli:check_serp` (all now) | seo-analyst, content-strategist | now (E5 full) |
 | `/seocli-seo:geo <client\|domain> [keywords]` | AI visibility: measure, diagnose, fix | yes | `seocli:check_geo` (E3.2, E3.3), `seocli:get_visibility_history` (E3.4), `seocli:manage_monitors` (E4.1) | geo-analyst, geo-developer, skeptic | E3 |
 | `/seocli-seo:strategy <decision>` | Party mode (section 6) | no (0 credits) | reads packs; free tools via lead | cast per decision + moderator | now |
@@ -434,11 +436,14 @@ crawl monitor via `seocli:manage_monitors` (E6.9).
 ### 5.6 `/seocli-seo:page` (developer)
 
 - Input: a file in the repo or a localhost URL, plus the intended public URL.
-- **Local mode (now):** the main thread reads the template/HTML and, if asked about speed, runs
-  `npx lighthouse <localhost-url> --output=json --only-categories=performance` (story 6.8) and writes
-  the JSON summary to a pack (labelled `local`). seo-developer (and geo-developer when AI visibility
+- **Local mode:** the main thread reads the template/HTML. Speed is measured as
+  `skills/page-speed/references/local-measurement.md` says (the only place of those rules; DESIGN-deviations
+  15) and written to a pack (labelled `local`). seo-developer (and geo-developer when AI visibility
   matters) return findings and diffs. Results are labelled "plugin review of local code", not a
   seocli check. Never calls PageSpeed or any remote API.
+- **Narrow flows (story 6.8):** `/seocli-seo:meta-tags <file|localhost-url>` (head tags and JSON-LD, optional
+  `seocli:check_page_html`) and `/seocli-seo:page-speed <localhost-url>` (three local runs, change, measure
+  again). No persona.
 - **Full mode (E6.7):** `seocli:check_page_html` with the HTML (max 2 MB) and intended URL; server
   issues are authoritative; the persona maps them to fixes.
 - Apply: the main thread shows each diff, applies it after approval, then re-runs the check (this

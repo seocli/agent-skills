@@ -174,3 +174,4 @@ GA4 data enter packs only as aggregates.
 - `references/tool-map.md`: every tool with status, parameters and cost class; read on demand.
 - `references/errors.md`: error types and the behaviour for each; read on demand.
 - `references/operations.md`: background operations, polling and cache provenance; read on demand.
+- `references/check-page-html.md`: how to send a built page to `seocli:check_page_html`; read before using it.
