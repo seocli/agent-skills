@@ -55,9 +55,8 @@ after JavaScript (`content_requires_javascript`): AI crawlers that do not render
 `ai_search_blocked` (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot,
 meta-webindexer) and `ai_training_blocked` (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended,
 meta-externalagent; informational, the client's choice). It reads robots.txt only: check 2 is still needed for
-firewall blocks. The planned
-`seocli:check_page_html` (E6.7) may add findings on one page. None replaces a live fetch per bot. Never
-call a planned tool until the session's tool list shows it.
+firewall blocks. `seocli:check_page_html`
+adds the `noindex` and content findings of one unpublished page. None replaces a live fetch per bot.
 
 ## Sources
 

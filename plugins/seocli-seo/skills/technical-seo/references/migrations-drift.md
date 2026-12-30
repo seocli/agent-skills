@@ -52,7 +52,7 @@ Plugin convention for comparing a baseline with a new capture (`seocli:create_ba
   and dynamic fragments stripped; a raw content hash is noisy.
 - Retired structured-data types should not count as a lost rich result.
 - Recommend next steps by dependency: restore indexability first, then canonical, then on-page, then schema.
-- Use `seocli:check_page_html` (E6.7) for a before and after check around a deployment.
+- Use `seocli:check_page_html` for a before and after check around a deployment.
 
 ## Reported, not confirmed `[U]`
 

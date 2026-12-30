@@ -48,7 +48,7 @@ is added automatically). Only you ask; personas return QUESTIONS and you convert
 
 - Free now: the site profile (web fetch of the client's public pages, 0 credits), the domain KB (Claude tokens only, `/seocli-seo:kb`), `seocli:get_status`, `seocli:manage_clients`, `seocli:get_credit_balance`,
   `seocli:list_credit_movements`, `seocli:get_price_list`, `seocli:get_operation`, `seocli:check_performance` (no estimate to show; an hourly limit of analyses), `seocli:get_audit_issues` (the crawl it reads is paid). None of them spends credits.
-- Paid tools (today `seocli:check_serp`, `seocli:check_geo`, `seocli:check_shopping`, `seocli:check_shopping_offers`, `seocli:crawl_site`, `seocli:recheck_urls`): follow `seocli-tools` rule 4-9 without exceptions:
+- Paid tools (today `seocli:check_serp`, `seocli:check_geo`, `seocli:check_shopping`, `seocli:check_shopping_offers`, `seocli:crawl_site`, `seocli:recheck_urls`, `seocli:check_page_html`): follow `seocli-tools` rule 4-9 without exceptions:
   1. read the price list once per session;
   2. show the plan total as "Estimate: N credits (price list vN)" every time;
   3. ask for the explicit yes with AskUserQuestion ("Run, estimate N credits (Recommended)" / "Reduce
@@ -85,7 +85,7 @@ is added automatically). Only you ask; personas return QUESTIONS and you convert
 | connection, account, balance, prices, clients, operation status | do it here | - |
 | the problems of a site (pages, broken links, duplicates, sitemap, blocked crawlers) | `seocli:get_audit_issues` (free) on the latest crawl; without one, `seocli:crawl_site` first (paid, 1 credit per page: estimate and yes first). Group by severity, give the URLs and `resolved_when`, propose the fix order of `technical-seo` | full audit with specialists (`/seocli-seo:audit`) |
 | whether corrected pages are fixed | `seocli:recheck_urls` with the corrected URLs (paid, 1 credit per URL: estimate and yes first), then `seocli:get_operation`; report resolved, still present, new and not verified separately | a new crawl for the whole site |
-| one page in this repository | local review of files you point at (`/seocli-seo:page`), no credits | server HTML check (`seocli:check_page_html` (E6.7)) |
+| one page in this repository | local review of files you point at (`/seocli-seo:page`), no credits; with `seocli:check_page_html` also the server check of the built HTML before publishing (paid, 1 credit) | - |
 | speed and Core Web Vitals of 1-20 pages | `seocli:check_performance` (free; phone by default, `both` for phone and desktop; field data of real users plus one lab run; 4-20 pages run in background) | pages grouped by template from the crawl |
 | keyword ideas, volumes, trend | `seocli:research_keywords` (free; from keywords, a URL or a domain; with a client it adds position and impressions from Search Console); difficulty of 1-200 keywords with `seocli:check_keyword_difficulty` (40 credits per request, estimate first); shortlist, queries close to page one, competitor gaps and topic groups: `/seocli-seo:keywords` | briefs: `content-quality` |
 | SERP positions for 1-10 keywords | `seocli:check_serp` (paid, estimate first: rules below) | cache and history reads in later releases |

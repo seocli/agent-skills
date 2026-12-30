@@ -40,8 +40,8 @@ Tags as in `business-profile.md`.
   with holiday exceptions, `hasMap`, `telephone` in international format (+39).
 - `[H]` Useful subtypes: Plumber, Electrician, Dentist, Physician, LegalService, Restaurant, Store,
   AutoRepair, RealEstateAgent, HealthAndBeautyBusiness; if none fits use LocalBusiness.
-- `[H]` Test with the Rich Results Test and Search Console enhancement reports; request page HTML through
-  `seocli:check_page_html` (E6.7) to read the markup as served.
+- `[H]` Test with the Rich Results Test and Search Console enhancement reports; before publishing, run
+  `seocli:check_page_html` to check that the JSON-LD of the built page is valid and typed.
 
 ## Sources
 
