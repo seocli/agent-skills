@@ -87,6 +87,8 @@ for(const f of process.argv.slice(1)){
   const url=r.finalDisplayedUrl,err=r.runtimeError&&r.runtimeError.code;
   let host="";try{host=new URL(url).hostname}catch(e){}
   if(err||!local.includes(host)){console.log(f,"INVALID:",err||"not a local address","finalDisplayedUrl",cut(url));continue}
+  const gap=Object.keys(M).find(k=>k!=="score"&&typeof r.audits[k]?.numericValue!=="number");
+  if(gap||r.categories.performance.score===null){console.log(f,"INVALID: no value for",gap||"score");continue}
   const v={};for(const k in M)v[k]=k==="score"?Math.round(r.categories.performance.score*100):+r.audits[k].numericValue.toFixed(M[k]);
   console.log(f,"lighthouse",r.lighthouseVersion,"finalDisplayedUrl",cut(url),"runtimeError none",JSON.stringify(v));
   ok.push({r,v});
