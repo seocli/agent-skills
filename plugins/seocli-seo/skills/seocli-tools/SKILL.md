@@ -100,10 +100,10 @@ results into findings and recommendations.
 - **Monitors.** After a check of a client (`check_serp`, `check_geo`, `check_shopping`) you may offer
   a monitor with `seocli:manage_monitors` `create`; never create one without the yes of the user. Show the
   `estimate` (`per_run`, `monthly`) and `account_monthly_total` first, with the frequency: SERP and
-  Shopping `daily` or `weekly`, GEO `weekly` or `monthly`. Prefer `weekly`; a monitor costs credits on
+  Shopping `daily` or `weekly`, GEO and `crawl` `weekly` or `monthly`. Prefer `weekly`; a monitor costs credits on
   every run. Tell the user if `over_included_dose` is true. When listing monitors, read `last_run.outcome`
   and `suspension`: `credits_exhausted` restarts by itself once credits return; `over_limit` needs a new
-  monitor with a higher `max_credits` (show the new estimate first); `google_link` restarts by itself when Google is connected again or a property is associated (`resume` works too). A `google_data` monitor (daily, free, one per client, needs an associated Google property) feeds the drop signals of `get_summary`; offer it after `manage_google` shows a connected account. Confirm before `delete` (irreversible). `[H]`
+  monitor with a higher `max_credits` (show the new estimate first); `google_link` restarts by itself when Google is connected again or a property is associated (`resume` works too). A `google_data` monitor (daily, free, one per client, needs an associated Google property) feeds the drop signals of `get_summary`; offer it after `manage_google` shows a connected account. A `crawl` monitor (one per client, `max_pages` credits at most per run) repeats `crawl_site` and feeds the new and resolved issues of `get_summary`; offer it after a finished crawl of a client. `site_verification` means the site is no longer verified for more than 100 pages: the user restores the TXT record or the Search Console property, then `resume`. Confirm before `delete` (irreversible). `[H]`
 - **Google connection.** Before promising Search Console or GA4 data, call `seocli:manage_google` with
   `action` `status` (free). If `connected` is false, give the user the `dashboard_url`: the connection is
   made there, once, with Google's consent; never ask for passwords, codes or tokens in the chat. Say which
